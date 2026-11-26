@@ -269,6 +269,7 @@ class PickingService
                 'documento.pagado',
                 'documento.id_periodo',
                 'documento.no_venta',
+                'documento.observacion',
                 'documento.comentario',
                 'marketplace.marketplace',
                 'marketplace_area.publico',
@@ -447,6 +448,10 @@ class PickingService
             $printer->text('No. de venta / ' . $info->no_venta . "\n\n");
             if ($info->marketplace === 'MERCADOLIBRE') {
                 $printer->text('No. de pack / ' . $info->comentario . "\n\n");
+                $pseudonimo = trim((string) $info->observacion);
+                if ($pseudonimo !== '') {
+                    $printer->text('Pseudonimo / ' . $pseudonimo . "\n\n");
+                }
             }
 
             $printer->text("Productos\n");
@@ -519,6 +524,7 @@ class PickingService
                     'area.area',
                     'documento.id',
                     'documento.no_venta',
+                    'documento.observacion',
                     'documento.comentario',
                     'marketplace.marketplace',
                     'empresa.empresa',
@@ -614,6 +620,10 @@ class PickingService
                 $printer->text('No. de venta / ' . $info->no_venta . "\n\n");
                 if ($info->marketplace == 'MERCADOLIBRE') {
                     $printer->text('No. de pack / ' . $info->comentario . "\n\n");
+                    $pseudonimo = trim((string) $info->observacion);
+                    if ($pseudonimo !== '') {
+                        $printer->text('Pseudonimo / ' . $pseudonimo . "\n\n");
+                    }
                 }
 
                 $printer->text("Productos\n");
